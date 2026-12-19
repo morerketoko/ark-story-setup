@@ -1,26 +1,26 @@
-﻿# 明日方舟主线助手 · v0.3.3 自动配置预览
+﻿# 明日方舟主线助手 · v0.3.4 自动配置预览
 
 Windows x64，MuMu 国内版、国服官服。默认只配置和预检。本人登录，不把账号档案、日志、截图或阵容贴给任何助手。
 若是纯软件测试或禁止连接设备，只看 [隔离验收](TEST.md)，不得运行正式安装命令。
 
 ### 给豆包「工作 → 本地电脑」的指令
-> 请在 Windows 本地电脑按 https://github.com/morerketoko/ark-story-setup/tree/v0.3.3 的 README 执行正式安装命令并加 -LocalSetup，复用已有 MAA 和 MuMu，在本机识别我的进度和干员、匹配作业、自动保存新档并预检，只有需要我登录或信息不明确时再问我，按本次回执汇报，不开战、不训练。
+> 请在 Windows 本地电脑按 https://github.com/morerketoko/ark-story-setup/tree/v0.3.4 的 README 执行正式安装命令并加 -LocalSetup，复用已有 MAA 和 MuMu，在本机识别我的进度和干员、匹配作业、自动保存新档并预检，只有需要我登录或信息不明确时再问我，按本次回执汇报，不开战、不训练。
 
 本人发出上述指令即选择本次本机识别与新档保存。在以下命令的 -File $f 后追加 -LocalSetup（与 -Profile、-TargetStage 可同时使用）。不加则使用逐步确认。
 
 ### 正式安装命令
 在普通权限 64 位 Windows PowerShell 执行一行。若下载被阻止，报告失败，不放宽系统安全设置。
 ```powershell
-$f=Join-Path $env:TEMP 'ArkStory-0.3.3.ps1'; curl.exe -fL 'https://raw.githubusercontent.com/morerketoko/ark-story-setup/v0.3.3/install.ps1' -o $f; if($LASTEXITCODE -eq 0 -and (Get-FileHash $f).Hash -eq 'B29A7408AD963E112B7B1CD1CCD113A338664181426F15AAEB0ACCB8C21B85ED'){powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $f}else{throw 'Download or SHA256 failed'}
+$f=Join-Path $env:TEMP 'ArkStory-0.3.4.ps1'; curl.exe -fL 'https://raw.githubusercontent.com/morerketoko/ark-story-setup/v0.3.4/install.ps1' -o $f; if($LASTEXITCODE -eq 0 -and (Get-FileHash $f).Hash -eq '400A1D79A5A7A928A5248E496CB64780605FE444C219EBDD5490B4730D75A274'){powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $f}else{throw 'Download or SHA256 failed'}
 ```
 
 1. [主线 Skill](skills/ark-story-portable/SKILL.md) 随包安装，先读它。优先检查指定路径、正在运行的进程、常见安装位置、桌面快捷方式和下载的官方 ZIP，核对核心与地图锁定值。不会遍历全盘。已有 MAA 可退出后使用，非标准位置可用当前进程环境变量 ARKSTORY_MAA 指定文件夹。版本不符则另装，不覆盖。离线依赖独立校验。
-2. 没有 MuMu 或游戏时引导本人从 [MuMu](https://mumu.163.com/) 和 [明日方舟](https://ak.hypergryph.com/) 官网安装。开启本地 ADB，16:9 横屏，本人登录并停在首页。自动查询关卡、匹配替代组，提示最低练度缺口，技能需在以后实战前本人核对。新档自动保存，同名旧档仍需确认。若超时，先核对本次状态，不重复开向导。第二个账号双击「新建档案」。
+2. 没有 MuMu 或游戏时引导本人从 [MuMu](https://mumu.163.com/) 和 [明日方舟](https://ak.hypergryph.com/) 官网安装。开启本地 ADB，16:9 横屏，本人登录后停在游戏首页或干员列表。首页会尝试自动进入列表，使用 MAA 核心识别，无需打开 MAA 窗口。从列表开始时可直接在指令说目标关卡，例如“配置 1-7”，按 -TargetStage 1-7 传入。自动查询关卡、匹配替代组，提示最低练度缺口，技能需在以后实战前本人核对。新档自动保存，同名旧档仍需确认。若超时，先核对本次状态，不重复开向导。第二个账号双击「新建档案」。
 3. 已扫描不等于配置完成。以保存复检成功提示为准。当前仅支持第 1 至 9 章有合适作业的数字普通关，首页提示不保证下一关，超范围或不清楚时需确认关卡。技能、潜能、专精和模组不做自动确认。自动流程尚未完成所有界面主题的实机验证。失败可用「手动设置」。禁止默认开始战斗、养成或训练。
 
-[直接下载](https://github.com/morerketoko/ark-story-setup/releases/download/v0.3.3/ArkStory.zip) · [新手一页](新手一页.txt) · [执行手册](AGENT.md) · [卫戍离线 Skill](skills/ark-stronghold-offline/SKILL.md) · [校验](SHA256SUMS.txt)
+[直接下载](https://github.com/morerketoko/ark-story-setup/releases/download/v0.3.4/ArkStory.zip) · [新手一页](新手一页.txt) · [执行手册](AGENT.md) · [卫戍离线 Skill](skills/ark-stronghold-offline/SKILL.md) · [校验](SHA256SUMS.txt)
 
-程序在 %LOCALAPPDATA%\ArkStory\app-0.3.3，个人资料在同级 profiles，卸载前请备份个人资料。
+程序在 %LOCALAPPDATA%\ArkStory\app-0.3.4，个人资料在同级 profiles，卸载前请备份个人资料。
 
 
 ### 工作模式特别说明

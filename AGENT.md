@@ -1,4 +1,4 @@
-﻿# ArkStory 0.1.0 · Windows x64 · 预览
+﻿# ArkStory 0.2.0 · Windows x64 · 预览
 
 ## 默认任务
 只安装和预检。可执行本机命令时，按仓库 README 的固定版本安装命令运行。无法执行时指导用户下载 ZIP 解压后双击首次设置。无需管理员权限。不要代登、索取密码或上传档案。遇到阻止脚本的组织策略时停止。
@@ -22,6 +22,12 @@ Setup 最后显示预检完成且档案已保存才报告成功。非零退出�
 .\Offline.ps1 -Model round -InputFile .\values.json
 .\Offline.ps1 -Model attribution-boss
 ```
-无输入先返回特征顺序和维度。values.json 为同序数值数组，Demo 用零向量。round、independent、layout、ultimate 为回合与布局线性预测，seat 为单席 wave/boss 的 base/guide 版本，按 mean 和 scale 标准化，须已有原特征向量。routes 通过 -Variant plain 或 guided 选择。输出均为原始线性分值，未裁剪，不能直接当作概率。attribution 展示干员系数，economy 仅导出系数。共 49 个数据文件，含多版参数和对照组。没有打包训练器、原始样本、游戏模拟引擎或完整自主操作 Agent。
+无输入先返回特征顺序和维度。values.json 为同序数值数组，Demo 用零向量。round、independent、layout、ultimate 为回合与布局线性预测，seat 为单席 wave/boss 的 base/guide 版本，按 mean 和 scale 标准化，须已有原特征向量。routes 通过 -Variant plain 或 guided 选择。输出均为原始线性分值，未裁剪，不能直接当作概率。attribution 展示干员系数，economy 仅导出系数。共 49 个数据文件，含多版参数和对照组。另附卫戍 Bot 和模型，模拟引擎按需从上游校验下载。不包含私人训练器和原始样本。
 主线使用独立封装的 MAA Copilot 单次执行和地图，作业按需取自 https://prts.maa.plus/ ，只接受相同内部关卡、有部署动作、至少 10 赞且评价充分、好评率至少 90% 的候选。只检查首批 50 条，不保证存在可用解。组内按顺序选首个匹配项。缺失要求须人核对。
 依赖随各自官方条款提供。MAA 6.22.0 为独立下载的上游发行包，源代码及许可 https://github.com/MaaAssistantArknights/MaaAssistantArknights/tree/v6.22.0 。MuMu 和游戏均由本人自行安装。
+
+
+## v0.2.0 的操作卡
+先读 skills/ark-story-portable/SKILL.md。该文件可直接当操作规程，识别不了技能格式的助手也按顺序做。只需读文件，不默认更改全局技能或权限。换账号换档案，模拟器端口变化时仅对同一实例由本人确认重绑。
+离线研究单独读 skills/ark-stronghold-offline/SKILL.md。Bot.ps1 Check 准备依赖，G10、Economy、Guide、Layout 各运行一局。安装时不运行模拟或训练。G10 采用固定的 29 模块顺序，econ7，首席对照用相同种子。包含 108 个策略、工具及实验模块源码、11 份相关模型和规则、独立的 49 份离线推理数据。存在功能重合，不能按文件数计算独立 Agent。其他组合仅供阅读研究，不要把所有模块一次性加载。G10 的种子 42、Economy 41、Guide 44、Layout 45 均跑到 13 轮，团队均未胜，不表示胜率。只在离线引擎模拟，不实控卫戍。
+依赖为 Node.js v24.20.0 win-x64 和 https://github.com/sganggs/Stronghold-Protocol/tree/8c3c6696019b86a3c2340ff0382a557762913ea2 ，下载地址和 SHA-256 见 Bot.ps1。Bots 目录的模拟器适配模块按 GPL-3.0 提供源代码，参见 Bots/LICENSE。游戏、MAA、Node.js 和依赖保留各自许可。

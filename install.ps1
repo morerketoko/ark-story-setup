@@ -4,10 +4,10 @@ if(![Environment]::Is64BitProcess){throw '需要 64 位 Windows PowerShell'}
 $base=Join-Path $env:LOCALAPPDATA 'ArkStory'
 if($Sandbox){$base=Join-Path $env:LOCALAPPDATA "ArkStory-Checks\$RunId"}
 New-Item -ItemType Directory -Force -Path $base|Out-Null
-$dir=Join-Path $base 'app-0.3.2'
-$zip=Join-Path $base 'ArkStory-0.3.2.zip'
-$hash='863855780BADFA565C81C10555419C3D3CFC36AEA238CC3AC037A693A9C9BDF9'
-$url='https://github.com/morerketoko/ark-story-setup/releases/download/v0.3.2/ArkStory.zip'
+$dir=Join-Path $base 'app-0.3.3'
+$zip=Join-Path $base 'ArkStory-0.3.3.zip'
+$hash='2C6BFABECDDB0C970AA1760A7F1F2EFAE7F051A5B39F3EBF60DFF857175C7CBA'
+$url='https://github.com/morerketoko/ark-story-setup/releases/download/v0.3.3/ArkStory.zip'
 if(!(Test-Path $zip) -or (Get-FileHash $zip).Hash -ne $hash){
   & curl.exe -fL --connect-timeout 20 --max-time 180 $url -o "$zip.part"
   if($LASTEXITCODE){throw "下载失败 $url"}

@@ -1,5 +1,5 @@
 ﻿$ErrorActionPreference="Stop"
-$dir=Join-Path $env:LOCALAPPDATA "ArkStory\app-0.3.1"
+$dir=Join-Path $env:LOCALAPPDATA "ArkStory\app-0.3.2"
 if(!(Test-Path "$dir\Story.ps1")){$dir=(Resolve-Path "$PSScriptRoot\..\..\..").Path}
 & "$dir\Story.ps1" @args
 

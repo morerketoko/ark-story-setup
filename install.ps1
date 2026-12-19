@@ -1,13 +1,13 @@
-﻿param([ValidatePattern('^[a-zA-Z0-9_-]{1,24}$')]$Profile='default',[ValidatePattern('^([1-9]-[1-9][0-9]?)?$')]$TargetStage='',[switch]$InstallOnly,[switch]$PrepareOnly,[switch]$Sandbox,[ValidatePattern('^[A-Za-z0-9_-]{3,24}$')][string]$RunId='sample')
+﻿param([ValidatePattern('^[a-zA-Z0-9_-]{1,24}$')]$Profile='default',[ValidatePattern('^([1-9]-[1-9][0-9]?)?$')]$TargetStage='',[switch]$InstallOnly,[switch]$PrepareOnly,[switch]$Sandbox,[ValidatePattern('^[A-Za-z0-9_-]{3,24}$')][string]$RunId='sample',[switch]$LocalSetup)
 $ErrorActionPreference='Stop'
 if(![Environment]::Is64BitProcess){throw '需要 64 位 Windows PowerShell'}
 $base=Join-Path $env:LOCALAPPDATA 'ArkStory'
 if($Sandbox){$base=Join-Path $env:LOCALAPPDATA "ArkStory-Checks\$RunId"}
 New-Item -ItemType Directory -Force -Path $base|Out-Null
-$dir=Join-Path $base 'app-0.3.1'
-$zip=Join-Path $base 'ArkStory-0.3.1.zip'
-$hash='98C54A64A082BDDC99CA39F6F6B448CC16556C26072F48FDB140E1A0338391DE'
-$url='https://github.com/morerketoko/ark-story-setup/releases/download/v0.3.1/ArkStory.zip'
+$dir=Join-Path $base 'app-0.3.2'
+$zip=Join-Path $base 'ArkStory-0.3.2.zip'
+$hash='863855780BADFA565C81C10555419C3D3CFC36AEA238CC3AC037A693A9C9BDF9'
+$url='https://github.com/morerketoko/ark-story-setup/releases/download/v0.3.2/ArkStory.zip'
 if(!(Test-Path $zip) -or (Get-FileHash $zip).Hash -ne $hash){
   & curl.exe -fL --connect-timeout 20 --max-time 180 $url -o "$zip.part"
   if($LASTEXITCODE){throw "下载失败 $url"}
@@ -33,6 +33,5 @@ if($InstallOnly){return}
 & "$dir\Story.ps1" -Mode Prepare -Profile $Profile
 try{& "$dir\Bot.ps1" Prepare}catch{Write-Warning "离线模块准备失败，请稍后运行 Bot.ps1 Check。$($_.Exception.Message)"}
 if(!$PrepareOnly){
-  & "$dir\Work.ps1" -Profile $Profile -TargetStage $TargetStage
+  & "$dir\Work.ps1" -Profile $Profile -TargetStage $TargetStage -LocalSetup:$LocalSetup
 }
-

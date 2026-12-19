@@ -1,12 +1,13 @@
-﻿param([switch]$InstallOnly,[switch]$PrepareOnly)
+﻿param([switch]$InstallOnly,[switch]$PrepareOnly,[switch]$Sandbox,[ValidatePattern('^[A-Za-z0-9_-]{3,24}$')][string]$RunId='sample')
 $ErrorActionPreference='Stop'
 if(![Environment]::Is64BitProcess){throw '需要 64 位 Windows PowerShell'}
 $base=Join-Path $env:LOCALAPPDATA 'ArkStory'
+if($Sandbox){$base=Join-Path $env:LOCALAPPDATA "ArkStory-Checks\$RunId"}
 New-Item -ItemType Directory -Force -Path $base|Out-Null
-$dir=Join-Path $base 'app-0.2.0'
-$zip=Join-Path $base 'ArkStory-0.2.0.zip'
-$hash='F60A311402ED5E4473C06FF49FFE483182A7188C4BD2370059EE9BAAD3307CDC'
-$url='https://github.com/morerketoko/ark-story-setup/releases/download/v0.2.0/ArkStory.zip'
+$dir=Join-Path $base 'app-0.3.0'
+$zip=Join-Path $base 'ArkStory-0.3.0.zip'
+$hash='AC322B62F22F51EABC1C37AD03B49FF4F374322EF81767767FAA3D3F39E14285'
+$url='https://github.com/morerketoko/ark-story-setup/releases/download/v0.3.0/ArkStory.zip'
 if(!(Test-Path $zip) -or (Get-FileHash $zip).Hash -ne $hash){
   & curl.exe -fL --connect-timeout 20 --max-time 180 $url -o "$zip.part"
   if($LASTEXITCODE){throw "下载失败 $url"}
@@ -25,6 +26,7 @@ try{
  }
 }finally{$archive.Dispose()}
 Write-Host "已校验并安装 $dir"
+if($Sandbox){& "$dir\Sandbox.ps1" -RunId $RunId;return}
 if($InstallOnly){return}
 & {
   . "$dir\Story.ps1" Library
@@ -36,3 +38,4 @@ if(!$PrepareOnly){
   Start-Process -FilePath (Join-Path $dir '首次设置.cmd') -WorkingDirectory $dir
   Write-Host '已打开交互式首次设置。请本人完成向导，看到预检完成才算成功。'
 }
+

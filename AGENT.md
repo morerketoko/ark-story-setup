@@ -1,17 +1,17 @@
-﻿# ArkStory 0.2.0 · Windows x64 · 预览
+﻿# ArkStory 0.3.0 · Windows x64 · 预览
 
 ## 默认任务
 只安装和预检。可执行本机命令时，按仓库 README 的固定版本安装命令运行。无法执行时指导用户下载 ZIP 解压后双击首次设置。无需管理员权限。不要代登、索取密码或上传档案。遇到阻止脚本的组织策略时停止。
 自动安装范围为本工具、离线模型、MAA。缺 MuMu 或游戏时打开新手说明内官网，引导本人安装和登录。不后台启动训练、其他自动化或计划任务。
 
 ## 命令
-在程序目录使用 Windows PowerShell 5.1，逐个执行。Setup 需要交互窗口。用户只提供当前待打关卡和自有阵容，不能从前台包名推断登录身份。多档指定不同 Profile，重复设置同名档会覆盖。
+在程序目录使用 Windows PowerShell 5.1，逐个执行。Auto 使用本机确认窗口，Setup 仅用于手动兜底。优先本人本机授权识别，关卡无法可靠读取才问目标，不能从前台包名推断登录身份。多档指定不同 Profile，重复设置同名档会覆盖。
 ```powershell
 .\Story.ps1 -Mode Probe
-.\Story.ps1 -Mode Setup -Profile friend1
+.\Story.ps1 -Mode Auto -Profile friend1
 .\Story.ps1 -Mode Check -Profile friend1
 ```
-Setup 最后显示预检完成且档案已保存才报告成功。非零退出或无成功提示都不能算成功。报告设备、关卡、推荐阵容、待本人操作项。未检测进度或阵容时只能引导填写。Setup 不开战。Check 仅复核已有档案。默认档为 default。
+Auto 或 Setup 最后显示预检完成且档案已保存才报告成功。非零退出或无成功提示都不能算成功。报告设备、关卡、推荐阵容、待本人操作项。未检测进度或阵容时只能引导填写。Auto 与 Setup 不开战。Check 仅复核已有档案。默认档为 default。
 仅本人另行要求实战才运行 Start，同档同设备同作业，手动确认编队和单关。Stop 写全局停止标记，连接中可能延迟。未确认的战斗不可自动续跑。state 取 ready、unverified 或 cleared，最后一个来自本人确认。社区评价筛选和引擎结束都不能证明胜利。
 
 ## 离线卫戍模型
@@ -27,7 +27,8 @@ Setup 最后显示预检完成且档案已保存才报告成功。非零退出�
 依赖随各自官方条款提供。MAA 6.22.0 为独立下载的上游发行包，源代码及许可 https://github.com/MaaAssistantArknights/MaaAssistantArknights/tree/v6.22.0 。MuMu 和游戏均由本人自行安装。
 
 
-## v0.2.0 的操作卡
+## v0.3.0 的操作卡
 先读 skills/ark-story-portable/SKILL.md。该文件可直接当操作规程，识别不了技能格式的助手也按顺序做。只需读文件，不默认更改全局技能或权限。换账号换档案，模拟器端口变化时仅对同一实例由本人确认重绑。
 离线研究单独读 skills/ark-stronghold-offline/SKILL.md。Bot.ps1 Check 准备依赖，G10、Economy、Guide、Layout 各运行一局。安装时不运行模拟或训练。G10 采用固定的 29 模块顺序，econ7，首席对照用相同种子。包含 108 个策略、工具及实验模块源码、11 份相关模型和规则、独立的 49 份离线推理数据。存在功能重合，不能按文件数计算独立 Agent。其他组合仅供阅读研究，不要把所有模块一次性加载。G10 的种子 42、Economy 41、Guide 44、Layout 45 均跑到 13 轮，团队均未胜，不表示胜率。只在离线引擎模拟，不实控卫戍。
 依赖为 Node.js v24.20.0 win-x64 和 https://github.com/sganggs/Stronghold-Protocol/tree/8c3c6696019b86a3c2340ff0382a557762913ea2 ，下载地址和 SHA-256 见 Bot.ps1。Bots 目录的模拟器适配模块按 GPL-3.0 提供源代码，参见 Bots/LICENSE。游戏、MAA、Node.js 和依赖保留各自许可。
+
